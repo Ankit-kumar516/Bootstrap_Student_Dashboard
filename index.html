@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- 🔹 NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+
+    <span class="navbar-brand">Student Dashboard</span>
+
+    <!-- JS will update this -->
+    <div class="text-white">
+      Welcome, <strong id="navbarUserName">Student</strong>
+    </div>
+
+  </div>
+</nav>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- 🔹 SIDEBAR -->
+    <div class="col-md-2 sidebar p-3">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a class="nav-link active" href="#">Dashboard</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link" href="#">Students</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link" href="#">Add Student</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link" href="#">Settings</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 🔹 MAIN CONTENT -->
+    <div class="col-md-10 p-4">
+
+      <!-- 🔹 CARDS -->
+      <div class="row mb-4">
+        <div class="col-md-3">
+          <div class="card text-bg-primary">
+            <div class="card-body">
+              <h6>Total Students</h6>
+              <h3 id="totalStudents">0</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card text-bg-success">
+            <div class="card-body">
+              <h6>Passed</h6>
+              <h3 id="passedStudents">0</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card text-bg-danger">
+            <div class="card-body">
+              <h6>Failed</h6>
+              <h3 id="failedStudents">0</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card text-bg-dark">
+            <div class="card-body">
+              <h6>Average Marks</h6>
+              <h3 id="avgMarks">0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+  <div class="col-md-4">
+    <input type="text" id="searchInput" class="form-control" placeholder="Search by name">
+  </div>
+
+  <div class="col-md-3">
+    <select id="statusFilter" class="form-select">
+      <option value="all">All</option>
+      <option value="pass">Pass</option>
+      <option value="fail">Fail</option>
+    </select>
+  </div>
+</div>
+
+
+      <!-- 🔹 TABLE -->
+      <div class="card">
+        <div class="card-header">Student List</div>
+        <div class="card-body">
+          <table class="table table-bordered text-center">
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Marks</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable">
+              <!-- JS will inject rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="editModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Student</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="editId">
+
+        <input id="editName" class="form-control mb-2" placeholder="Name">
+        <input id="editClass" class="form-control mb-2" placeholder="Class">
+        <input id="editMarks" type="number" class="form-control mb-2" placeholder="Marks">
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" onclick="saveEdit()">Save</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
